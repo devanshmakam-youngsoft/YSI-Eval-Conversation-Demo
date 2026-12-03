@@ -5,7 +5,7 @@
 No assistant is connected here: open the Connect page to enter your voice agent's endpoint, or just score the recorded calls.
 
 Settings (environment or .env): JUDGE_MODEL, SIMULATOR_MODEL, PORT (8001), DASHBOARD_HOST (127.0.0.1; 0.0.0.0 in Docker),
-DEFAULT_MAX_TURNS (user messages per simulated conversation, default 8), DATA_DIR (results folder, default conversational_eval_data next to this file), REQUIRE_LOGIN (0 = no login screen, the local
+DATA_DIR (results folder, default conversational_eval_data next to this file), REQUIRE_LOGIN (0 = no login screen, the local
 default; the Docker setup turns it on), EVAL_USERS ("name:password,name2:password2"), EVAL_SECRET (keeps logins valid across restarts).
 """
 import os
@@ -26,7 +26,6 @@ pe.serve(
     simulator_model=os.getenv("SIMULATOR_MODEL") or None,
     data_dir=os.getenv("DATA_DIR") or str(HERE / "conversational_eval_data"),
     host=HOST,
-    default_max_turns=int(os.getenv("DEFAULT_MAX_TURNS") or 8),     # user messages per simulated conversation
     port=int(os.getenv("PORT") or 8001),
     open_browser=LOCAL,
     require_login=os.getenv("REQUIRE_LOGIN", "0") not in {"0", "false", "no", ""},
