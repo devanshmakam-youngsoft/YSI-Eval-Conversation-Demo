@@ -26,7 +26,8 @@ pe.serve(
     simulator_model=os.getenv("SIMULATOR_MODEL") or None,
     data_dir=os.getenv("DATA_DIR") or str(HERE / "conversational_eval_data"),
     host=HOST,
-    base_path=os.getenv("BASE_PATH") or "",              # e.g. /ys-eval/conversational when a proxy serves the dashboard under a path
+    base_path=os.getenv("BASE_PATH") or "",  
+    default_max_turns=int(os.getenv("DEFAULT_MAX_TURNS") or 15),  # e.g. /ys-eval/conversational when a proxy serves the dashboard under a path
     max_duration_seconds=int(os.getenv("MAX_DURATION_SECONDS") or 1200),     # one conversation is stopped after this long (20 minutes)
     port=int(os.getenv("PORT") or 8001),
     open_browser=LOCAL,
