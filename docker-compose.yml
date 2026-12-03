@@ -1,7 +1,7 @@
 # Two services from one image: the evaluator dashboard and the demo assistant it tests.
 #   docker compose up -d --build
-# Only the dashboard is published to the network. The assistant stays on the private compose network (the dashboard reaches it
-# as http://agent:9000/chat); uncomment its "ports" line to call it directly from the server.
+# The dashboard is published on DASHBOARD_PORT and the demo assistant on AGENT_HOST_PORT (default 9100). The dashboard still reaches the
+# assistant over the private compose network as http://agent:9000/chat.
 services:
   dashboard:
     build:
@@ -36,8 +36,8 @@ services:
     env_file: .env
     environment:
       AGENT_PORT: "9000"
-    # ports:
-    #   - "127.0.0.1:9000:9000"
+    ports:
+      - "${AGENT_HOST_PORT:-9100}:9000"      # public address of the demo assistant; Swagger is at /docs
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
       interval: 30s
