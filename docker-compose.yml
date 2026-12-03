@@ -31,6 +31,7 @@ services:
 
   agent:
     image: conversational-eval-demo
+    pull_policy: never          # built by the dashboard service above
     command: ["agent"]
     env_file: .env
     environment:

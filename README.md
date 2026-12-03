@@ -58,7 +58,7 @@ Needs Docker with Compose. The library is installed from its repository (see `re
 git clone https://github.com/devanshmakam-youngsoft/YSI-Eval-Conversation-Demo.git && cd YSI-Eval-Conversation-Demo
 cp .env.example .env && nano .env          # model key, JUDGE_MODEL, EVAL_USERS (login), EVAL_SECRET
 export GIT_TOKEN=ghp_xxx                   # read access to Youngsoft-India/YSI-Eval-Conversation
-docker compose up -d --build               # first start also loads the AAA demo data
+sudo env GIT_TOKEN="$GIT_TOKEN" docker compose up -d --build   # env passes the token through sudo               # first start also loads the AAA demo data
 docker compose ps                          # both should say healthy
 docker compose logs -f                     # Ctrl+C leaves them running
 ```
