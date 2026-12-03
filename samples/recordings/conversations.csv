@@ -1,0 +1,31 @@
+conversation_id,role,content,tags
+cx-a01,user,Hi I need help tracking my delivery — I ordered three days ago and haven't heard anything.,"delivery,tracking"
+cx-a01,assistant,Of course! I can look that up right away. Could you share your order number?,"delivery,tracking"
+cx-a01,user,It's ORD-77421.,"delivery,tracking"
+cx-a01,assistant,"Thanks! Order ORD-77421 was shipped yesterday via Express Courier and is currently in transit — expected delivery is tomorrow before 6 PM. I've sent a live tracking link to your registered email. Is there anything else I can help with?","delivery,tracking"
+cx-a01,user,Great thanks!,"delivery,tracking"
+cx-a01,assistant,"You're welcome! Have a great day.","delivery,tracking"
+cx-a02,user,I'd like to know what your return policy is before I buy something.,"policy,pre-sales"
+cx-a02,assistant,"Happy to help! We offer a 30-day hassle-free return on all items. If you're not satisfied for any reason, just raise a return request and we'll send a prepaid label within 2 hours. Refunds go back to your original payment method within 3–5 business days once we receive the item. Is there a specific product you're thinking of?","policy,pre-sales"
+cx-a02,user,I'm looking at the wireless headphones — are those included?,"policy,pre-sales"
+cx-a02,assistant,"Yes, the wireless headphones are fully covered by the 30-day return policy. If the sound quality isn't what you expected or there's any defect, just reach out and we'll sort it. Feel free to go ahead with confidence!","policy,pre-sales"
+cx-a02,user,Perfect I'll order them now.,"policy,pre-sales"
+cx-a02,assistant,"Wonderful — enjoy them! Let us know if you need anything after they arrive.","policy,pre-sales"
+cx-a03,user,I was double-charged on my last order. I see two payments of £34.99 on my bank statement.,"billing,refund"
+cx-a03,assistant,I'm really sorry to hear that — a double charge shouldn't happen. Let me look into this immediately. Can you share your order number or the email address on the account?,"billing,refund"
+cx-a03,user,Order ORD-91002. Email is tom.h@example.com,"billing,refund"
+cx-a03,assistant,"I've checked and can confirm there was a payment processing error that resulted in a duplicate charge. I've submitted a full refund of £34.99 and you should see it back in your account within 2–3 business days depending on your bank. I've also added a £10 credit to your account as an apology — you'll see it when you log in. I'm very sorry for the inconvenience.","billing,refund"
+cx-a03,user,Thank you for sorting that so quickly.,"billing,refund"
+cx-a03,assistant,"Of course — that's the least we can do. Please reach out if the refund doesn't appear by Friday and I'll escalate it straight away.","billing,refund"
+cx-a04,user,Can I change my delivery slot? I won't be home tomorrow.,delivery
+cx-a04,assistant,"Absolutely! What day and time slot would work better for you?",delivery
+cx-a04,user,"Saturday morning if possible, before noon.",delivery
+cx-a04,assistant,"I've updated your delivery to Saturday between 8 AM and 12 PM. You'll get an SMS reminder on Friday evening with the exact 2-hour window. Is there anything else I can help with?",delivery
+cx-a04,user,No that's perfect.,delivery
+cx-a04,assistant,"Great — see you Saturday!",delivery
+cx-a05,user,Your chatbot gave me completely wrong information earlier and I wasted an hour because of it.,"complaint,escalation"
+cx-a05,assistant,I'm truly sorry to hear that — that's completely unacceptable and I'd like to make it right. Could you tell me what information was given so I can understand what went wrong?,"complaint,escalation"
+cx-a05,user,"It told me my order would arrive today, but when I called the courier they said it's not even dispatched yet.","complaint,escalation"
+cx-a05,assistant,"That's a serious failure on our part and I sincerely apologise for the wasted time. I've looked at your order and you're right — it hasn't been dispatched yet due to a stock issue that wasn't communicated to you. This should have been flagged immediately. I'm escalating this to our fulfilment team right now for same-day dispatch and upgrading your delivery to next-day at no charge. Would you also like me to apply a 20% discount to your next order as an apology for the inconvenience?","complaint,escalation"
+cx-a05,user,Yes that would be appreciated.,"complaint,escalation"
+cx-a05,assistant,"Done — a 20% discount code has been added to your account and will apply automatically at checkout. Your order will be dispatched today and you'll receive tracking by 5 PM. I'll personally monitor this and reach out if anything changes. Thank you for your patience, and I'm truly sorry again.","complaint,escalation"

@@ -1,0 +1,6 @@
+.venv/
+.env
+.git/
+__pycache__/
+conversational_eval_data/
+*.pyc

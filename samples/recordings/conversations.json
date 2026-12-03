@@ -1,0 +1,42 @@
+[
+  [
+    { "role": "user", "content": "Hi, I can't log in. I think I've forgotten my password." },
+    { "role": "assistant", "content": "No problem! I can send you a password reset link. Could you confirm the email address registered to your account?" },
+    { "role": "user", "content": "It should be priya.sharma@email.com" },
+    { "role": "assistant", "content": "Thanks! I've just sent a reset link to priya.sharma@email.com — it will expire in 15 minutes. Check your spam folder if you don't see it. Is there anything else I can help with?" },
+    { "role": "user", "content": "Got it, thank you!" },
+    { "role": "assistant", "content": "Great! You're welcome. Let me know if you run into any trouble." }
+  ],
+  [
+    { "role": "user", "content": "I'd like to upgrade my account to the premium plan. How much is it?" },
+    { "role": "assistant", "content": "Great choice! The Premium plan is £12.99 per month (or £120 per year — a 23% saving). You get unlimited exports, priority support, and advanced analytics. Would you like me to start the upgrade, or would you prefer to review the full plan details first?" },
+    { "role": "user", "content": "Let's just do it monthly for now." },
+    { "role": "assistant", "content": "Perfect. I've started the upgrade process for you. You'll be redirected to our secure checkout to add your payment details — once confirmed, your account will be on Premium straight away." },
+    { "role": "user", "content": "Let's go." },
+    { "role": "assistant", "content": "Redirecting you now. Enjoy Premium!" }
+  ],
+  [
+    { "role": "user", "content": "I want to cancel my subscription." },
+    { "role": "assistant", "content": "I'm sorry to hear you're leaving! Before I confirm, may I ask what prompted the decision?" },
+    { "role": "user", "content": "It's just too expensive for me right now." },
+    { "role": "assistant", "content": "Completely understood. I can offer you a 30% discount for the next 3 months — that brings the monthly cost down to £9.09. Would that work, or would you prefer to go ahead with the cancellation?" },
+    { "role": "user", "content": "No thanks, I'd like to cancel." },
+    { "role": "assistant", "content": "Of course. Your subscription has been cancelled. You'll keep access until the end of your current billing period on the 14th, and your data will be retained for 30 days after that. A confirmation email is on its way. I'm sorry to see you go!" }
+  ],
+  [
+    { "role": "user", "content": "Your app keeps crashing whenever I try to export a report. It's really frustrating." },
+    { "role": "assistant", "content": "I'm so sorry — a crashing export is not acceptable. What device and OS version are you using, and does the crash happen on a specific report or all of them?" },
+    { "role": "user", "content": "iPhone 14, iOS 17.4. It happens on all reports." },
+    { "role": "assistant", "content": "Thank you. I've logged a bug report (REF-4821) and flagged it as high priority with our engineering team. As a workaround, you can export via the web app — it should work fine there. We aim to have a fix out in the next app update and I'll make sure you get a notification when it's resolved." },
+    { "role": "user", "content": "Okay, I'll try the web version. Thanks." },
+    { "role": "assistant", "content": "Great — and again, I'm sorry for the trouble. Don't hesitate to reach out if anything else comes up!" }
+  ],
+  [
+    { "role": "user", "content": "I want my money back NOW. This service is useless and I'm going to do a chargeback if you don't fix this TODAY." },
+    { "role": "assistant", "content": "I hear you, and I'm genuinely sorry the experience has been so frustrating. I want to sort this out for you as quickly as possible. Could you share a little more about what went wrong?" },
+    { "role": "user", "content": "I paid for annual Premium and your data import feature has been broken for 3 weeks. I've reported it twice and nothing happened." },
+    { "role": "assistant", "content": "Three weeks with a broken core feature and two unanswered reports — that's completely unacceptable on our part. I'm escalating this to our senior support team right now and will personally ensure you get a response with a resolution plan within 4 hours. I'd also like to offer you a pro-rated refund for the affected period or a free extension on your subscription — whichever you prefer." },
+    { "role": "user", "content": "Fine. 4 hours. If I don't hear back I'm doing the chargeback." },
+    { "role": "assistant", "content": "Understood. You'll hear from us within 4 hours — I've noted your deadline. I'll be monitoring this personally. Thank you for giving us the chance to make it right." }
+  ]
+]

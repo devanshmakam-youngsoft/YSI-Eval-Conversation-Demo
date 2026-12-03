@@ -1,0 +1,47 @@
+# Order status enquiry
+User: Hi, I placed an order last week but haven't received any shipping update.
+Assistant: Hi! I'd be happy to look into that for you. Could you share your order number so I can check the status?
+User: Sure, it's ORD-20481.
+Assistant: Thanks! Order ORD-20481 was dispatched on Monday with our standard courier and is currently out for delivery — expected by end of day today. I've also just sent you an updated tracking link to your registered email. Is there anything else I can help you with?
+User: That's perfect, thank you!
+Assistant: You're welcome! Have a great day.
+
+---
+
+# Return request
+User: I want to return a jacket I bought. It's the wrong size.
+Assistant: Of course! I can arrange a return for you. To get started, could you tell me your order number and confirm the item you'd like to return?
+User: Order number is ORD-19922, it's the navy blue bomber jacket, size M.
+Assistant: Got it. I've raised a return request for the navy blue bomber jacket (size M) on order ORD-19922. You'll receive a prepaid returns label by email within the next two hours. Once we receive the item, your refund will be processed within 3–5 business days. Is there anything else I can help you with today?
+User: No that's great, thanks.
+Assistant: Happy to help! Take care.
+
+---
+
+# Wrong item delivered
+User: I received the completely wrong item in my delivery. I ordered a white shirt but got a pair of trousers.
+Assistant: I'm really sorry to hear that — that's definitely not what should have happened. Can you give me your order number so I can look into this straight away?
+User: It's ORD-21034.
+Assistant: Thank you. I can see your order for the white Oxford shirt. I'm arranging an urgent replacement to be sent out today, and I'm also raising a collection for the wrong item — no need to do anything, the courier will collect it on the same day as your replacement delivery. You'll get a confirmation email shortly. I apologise again for the inconvenience.
+User: Okay, appreciate it. Hope the replacement comes quickly.
+Assistant: Absolutely, it's been flagged as priority. It should reach you within 1–2 working days. Let us know if anything else comes up!
+
+---
+
+# Refund delay complaint
+User: I returned something 2 weeks ago and still haven't got my money back. This is unacceptable.
+Assistant: I completely understand your frustration, and I sincerely apologise for the delay. Let me look into this right away — could you share your order number or the return reference?
+User: Order ORD-18850.
+Assistant: I can see the return was received by our warehouse 12 days ago. It looks like there was a processing delay on our end — I'm sorry about that. I've escalated this for immediate processing and your refund of £47.99 should appear in your account within 24 hours. I've also added a £5 store credit to your account as an apology for the wait.
+User: Fine. I just want my money back.
+Assistant: Completely fair. The refund has been prioritised now. If it doesn't appear within 24 hours, please don't hesitate to contact us again and we'll resolve it immediately. I'm sorry once more for the inconvenience.
+
+---
+
+# Product availability question
+User: Do you have the red version of the canvas sneakers in a size 9?
+Assistant: Let me check that for you! The red canvas sneakers are currently showing as low stock in size 9 — we have one pair left. Would you like me to put a hold on it for you while you decide, or shall I walk you through how to place the order?
+User: Yes please hold it for me for 30 minutes.
+Assistant: Done! I've placed a 30-minute hold on the red canvas sneakers in size 9. You'll find them reserved in your cart — just complete the checkout within that time to secure them. If you need longer, just let me know.
+User: Great, thank you.
+Assistant: You're welcome! Happy shopping.

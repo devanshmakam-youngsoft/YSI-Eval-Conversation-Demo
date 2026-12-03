@@ -1,0 +1,53 @@
+# Two services from one image: the evaluator dashboard and the demo assistant it tests.
+#   docker compose up -d --build
+# Only the dashboard is published to the network. The assistant stays on the private compose network (the dashboard reaches it
+# as http://agent:9000/chat); uncomment its "ports" line to call it directly from the server.
+services:
+  dashboard:
+    build:
+      context: .
+      secrets: [git_token]
+    image: conversational-eval-demo
+    command: ["dashboard"]
+    env_file: .env
+    environment:
+      REQUIRE_LOGIN: "1"
+      PORT: "8001"
+      AGENT_URL: http://agent:9000/chat
+    ports:
+      - "${DASHBOARD_PORT:-8001}:8001"
+    volumes:
+      - eval_data:/data
+    depends_on:
+      agent:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8001/api/meta"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+
+  agent:
+    image: conversational-eval-demo
+    command: ["agent"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "9000"
+    # ports:
+    #   - "127.0.0.1:9000:9000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  eval_data:
+
+secrets:
+  git_token:
+    environment: GIT_TOKEN

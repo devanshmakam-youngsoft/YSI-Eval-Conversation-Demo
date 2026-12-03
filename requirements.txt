@@ -1,0 +1,4 @@
+# The evaluator library, straight from its repository (branch dev). Pin a tag or commit instead of "dev" for a repeatable build,
+# e.g.  ...YSI-Eval-Conversation.git@4239441
+# The repository is private: build with GIT_TOKEN set in your shell (a GitHub token with read access); it is used only during the build.
+ys_eval_conversation @ git+https://github.com/Youngsoft-India/YSI-Eval-Conversation.git@dev

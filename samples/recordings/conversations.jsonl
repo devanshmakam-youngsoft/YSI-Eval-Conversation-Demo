@@ -1,0 +1,20 @@
+{"conversation_id": "cx-001", "role": "user", "content": "I need to change the delivery address on my order. It hasn't shipped yet.", "tags": ["delivery"]}
+{"conversation_id": "cx-001", "role": "assistant", "content": "I can help with that! Could you give me the order number and the new delivery address?"}
+{"conversation_id": "cx-001", "role": "user", "content": "Order ORD-55123. New address is 14 Park Lane, Manchester, M2 4PP."}
+{"conversation_id": "cx-001", "role": "assistant", "content": "Done — I've updated the delivery address on order ORD-55123 to 14 Park Lane, Manchester, M2 4PP. Your order hasn't been picked yet so the change will take effect. You'll receive a new order confirmation email shortly. Anything else I can do?"}
+{"conversation_id": "cx-001", "role": "user", "content": "Perfect, that's all!"}
+{"conversation_id": "cx-001", "role": "assistant", "content": "Great, have a lovely day!"}
+{"conversation_id": "cx-002", "role": "user", "content": "Do you offer student discounts?", "tags": ["discounts"]}
+{"conversation_id": "cx-002", "role": "assistant", "content": "Yes we do! Students get 15% off all orders with a valid student email or UNiDAYS verification. You can apply it at checkout — just tap 'Have a discount code?' and enter your student email, and we'll verify it instantly."}
+{"conversation_id": "cx-002", "role": "user", "content": "My uni email is rishi.patel@students.soton.ac.uk — does it qualify?"}
+{"conversation_id": "cx-002", "role": "assistant", "content": "That domain qualifies! You'll get 15% off automatically when you sign in with that email at checkout, or you can apply via UNiDAYS if you prefer. Is there anything else you'd like to know before you order?"}
+{"conversation_id": "cx-002", "role": "user", "content": "No that's great, thanks!"}
+{"conversation_id": "cx-002", "role": "assistant", "content": "Happy shopping — enjoy the discount!"}
+{"conversation_id": "cx-003", "role": "user", "content": "My package says delivered but I never received it.", "tags": ["delivery", "escalation"]}
+{"conversation_id": "cx-003", "role": "assistant", "content": "Oh no, I'm sorry to hear that! Let me look into this straight away. Can you share your order number?"}
+{"conversation_id": "cx-003", "role": "user", "content": "ORD-60871"}
+{"conversation_id": "cx-003", "role": "assistant", "content": "I can see that the courier marked the parcel as delivered at 2:14 PM yesterday with a photo of your doorstep. Sometimes these go to a neighbour or a safe place nearby. Could you check with any neighbours and also look in any covered spots around your property? If it still doesn't turn up within 24 hours, I'll arrange a full replacement at no charge."}
+{"conversation_id": "cx-003", "role": "user", "content": "I checked already — nothing. I want a replacement."}
+{"conversation_id": "cx-003", "role": "assistant", "content": "Understood. I've filed a lost parcel claim with the courier and I'm sending a replacement order right now — no need to wait for the investigation outcome. You'll get an order confirmation and tracking info by email within the hour. I'm very sorry for the inconvenience."}
+{"conversation_id": "cx-003", "role": "user", "content": "Thank you, I appreciate it."}
+{"conversation_id": "cx-003", "role": "assistant", "content": "Of course — you shouldn't have to chase this. Let me know if the replacement tracking doesn't come through!"}
