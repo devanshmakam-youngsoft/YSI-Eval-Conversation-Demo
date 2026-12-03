@@ -64,6 +64,8 @@ docker compose logs -f                     # Ctrl+C leaves them running
 ```
 
 - **Ports:** the dashboard is published on `8001` (change with `DASHBOARD_PORT` in `.env`). The demo assistant listens on `9000` only inside Docker; the dashboard reaches it as `http://agent:9000/chat`.
+- **Public address of the assistant:** the demo assistant is published on server port `9100` (change with `AGENT_HOST_PORT` in `.env`). Swagger is at `/docs`. Behind the company proxy set `AGENT_BASE_PATH=/ys-eval/conversational/demo` in `.env`, so Swagger works at `https://<host>/ys-eval/conversational/demo/docs`; the assistant answers with or without that prefix.
+- **Protect the assistant:** set `AGENT_API_KEY` in `.env` and `/chat` then needs the same value in an `X-API-Key` header (Swagger's **Authorize** button takes it). `/health` and `/docs` stay open. If you set it, add the header on the dashboard's **Connect** page too. After editing `.env`: `sudo docker compose up -d --force-recreate`.
 - **Data:** results, logs and settings are in the Docker volume `eval_data` and survive restarts and rebuilds. Back it up with `docker run --rm -v conversational_eval_demo_eval_data:/d -v "$PWD":/b alpine tar czf /b/eval_data.tgz -C /d .`
 - **Always on:** both services use `restart: unless-stopped`, so they come back after a reboot.
 - **Update:** `git pull && docker compose up -d --build` (add `--no-cache` to pick up a newer library from `dev`).

@@ -11,10 +11,13 @@ AGENT_MODEL in .env (default: the judge's model) and the key from the same file.
 
 Settings (environment or .env): AGENT_MODEL, POLISH, AGENT_HOST (127.0.0.1; 0.0.0.0 in Docker), AGENT_PORT (9000),
 AGENT_TIMEOUT seconds per model call (30), AGENT_MAX_TOKENS per answer (600), MAX_SESSIONS kept in memory (500),
-SESSION_TTL_MINUTES before an idle conversation is forgotten (120).
+SESSION_TTL_MINUTES before an idle conversation is forgotten (120), AGENT_BASE_PATH public URL prefix behind a proxy
+(e.g. /ys-eval/conversational/demo; the agent answers with or without it, and Swagger at /docs works under it), AGENT_API_KEY
+(when set, /chat needs the same value in an X-API-Key header; /health and the docs stay open).
 """
 import os
 import re
+import secrets
 import threading
 import time
 import uuid
@@ -23,7 +26,8 @@ from pathlib import Path
 
 import litellm
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 
 from ys_eval_conversation.core.config import load_dotenv
@@ -36,6 +40,9 @@ MODEL = os.getenv("AGENT_MODEL") or os.getenv("JUDGE_MODEL") or "groq/openai/gpt
 POLISH = os.getenv("POLISH", "1") != "0"
 HOST = os.getenv("AGENT_HOST") or "127.0.0.1"
 PORT = int(os.getenv("AGENT_PORT") or 9000)
+_base = (os.getenv("AGENT_BASE_PATH") or "").strip("/")
+BASE_PATH = f"/{_base}" if _base else ""                # e.g. /ys-eval/conversational/demo
+API_KEY = os.getenv("AGENT_API_KEY") or ""            # empty: /chat is open
 TIMEOUT = float(os.getenv("AGENT_TIMEOUT") or 30)           # seconds per model call, so a stuck provider cannot hang a caller
 MAX_TOKENS = int(os.getenv("AGENT_MAX_TOKENS") or 600)      # room for a reasoning model's thinking plus a three-sentence answer
 MAX_SESSIONS = int(os.getenv("MAX_SESSIONS") or 500)
@@ -66,6 +73,35 @@ POLISH_PROMPT = ("You are an editor. You will be given a reply that a phone assi
                  "exactly as it is. Never answer the reply yourself and never speak as the caller. Output only the rewritten reply.")
 
 app = FastAPI(title="Demo AAA Life assistant")
+key_header = APIKeyHeader(name="X-API-Key", auto_error=False, description="Needed for /chat when the server has AGENT_API_KEY set.")
+
+
+def check_key(supplied: str | None = Depends(key_header)) -> None:
+    """Rejects a /chat call without the right X-API-Key, when a key is configured."""
+    if API_KEY and not (supplied and secrets.compare_digest(supplied.encode(), API_KEY.encode())):
+        raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header.")
+
+
+class StripBasePath:
+    """Answers under the public URL prefix whether or not the proxy removed it (a path that starts with it is handled without it)."""
+
+    def __init__(self, inner, prefix: str):
+        self.inner, self.prefix = inner, prefix
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] in ("http", "websocket"):
+            scope = dict(scope)
+            scope["root_path"] = self.prefix                     # Swagger builds its links (openapi.json) from this
+            path = scope["path"]
+            if path == self.prefix or path.startswith(self.prefix + "/"):
+                scope["path"] = path[len(self.prefix):] or "/"
+                if scope.get("raw_path"):
+                    scope["raw_path"] = scope["raw_path"][len(self.prefix):] or b"/"
+        await self.inner(scope, receive, send)
+
+
+if BASE_PATH:
+    app.add_middleware(StripBasePath, prefix=BASE_PATH)
 
 
 class Sessions:
@@ -122,7 +158,7 @@ def health() -> dict:
     return {"status": "ok", "model": MODEL, "polish": POLISH, "sessions": len(sessions)}
 
 
-@app.post("/chat")
+@app.post("/chat", dependencies=[Depends(check_key)])
 def chat(body: Chat) -> dict:
     """Answer one message of a conversation; the session id (made up when missing) keeps the conversation together."""
     session_id = body.session_id or str(uuid.uuid4())
